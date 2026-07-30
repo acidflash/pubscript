@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-
+## curl -fsSL https://raw.githubusercontent.com/acidflash/pubscript/main/install-docker.sh | sudo bash ##
 set -Eeuo pipefail
 
 DOCKER_USER="${1:-jonas}"
