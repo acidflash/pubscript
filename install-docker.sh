@@ -106,6 +106,13 @@ log "Lägger till '${DOCKER_USER}' i docker-gruppen"
 getent group docker >/dev/null || groupadd docker
 usermod -aG docker "${DOCKER_USER}"
 
+log "Skapar /docker och ger '${DOCKER_USER}' rättigheter"
+install -d \
+    -m 0755 \
+    -o "${DOCKER_USER}" \
+    -g "$(id -gn "${DOCKER_USER}")" \
+    /docker
+
 log "Verifierar installationen"
 docker --version
 docker compose version
